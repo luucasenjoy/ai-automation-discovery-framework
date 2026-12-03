@@ -1,0 +1,117 @@
+[
+  {
+    "titulo": "Lotes com uma regra aprovada",
+    "estado": "Pronto para recomendar",
+    "abordagem": "Automação determinística",
+    "transcricao": [
+      {
+        "id": "E01",
+        "ator": "Responsável pelo processo",
+        "fala": "Cada semana conferimos 120 lotes. Levamos seis minutos por lote para cruzar o índice CSV com os PDFs da pasta de leitura."
+      },
+      {
+        "id": "E02",
+        "ator": "Responsável pelo processo",
+        "fala": "Se faltar um PDF, o lote da empresa fica pendente. As demais empresas seguem. Só a supervisora libera o envio."
+      }
+    ],
+    "justificativa": "A regra é verificável por empresa. O índice e a pasta já permitem uma conferência determinística.",
+    "evidencia": "E02",
+    "regra": "Bloquear o lote incompleto e preservar os lotes completos.",
+    "requisito": "Gerar a lista de faltantes por empresa e encaminhar o lote completo para revisão.",
+    "aceite": "Dado um índice com dois lotes e um único PDF ausente, quando a conferência terminar, então apenas o lote incompleto ficará pendente.",
+    "proxima_decisao": "Validar o formato das chaves e o tempo de revisão antes de estimar economia."
+  },
+  {
+    "titulo": "Lotes com uma regra em aberto",
+    "estado": "Pendente",
+    "abordagem": "Em aberto",
+    "transcricao": [
+      {
+        "id": "E01",
+        "ator": "Responsável pelo processo",
+        "fala": "Cada semana conferimos 120 lotes. Levamos seis minutos por lote para cruzar o índice CSV com os PDFs da pasta de leitura."
+      },
+      {
+        "id": "E02",
+        "ator": "Responsável pelo processo",
+        "fala": "Se faltar um PDF, depende de quem está operando. Ainda não combinamos se podemos enviar os demais arquivos."
+      }
+    ],
+    "justificativa": "O mesmo índice permite detectar ausências. A decisão sobre liberar um lote incompleto continua em aberto.",
+    "evidencia": "E02",
+    "regra": "A política de envio parcial aguarda decisão do dono do processo.",
+    "requisito": "Listar os documentos faltantes e manter a decisão de envio fora do piloto.",
+    "aceite": "Dado um lote incompleto, quando houver conferência, então os faltantes serão listados e o piloto não iniciará envio.",
+    "proxima_decisao": "Quem tem autoridade para definir o envio parcial e qual regra deve valer para todas as empresas?"
+  },
+  {
+    "titulo": "Pesquisa em acervo técnico",
+    "estado": "Pronto para recomendar",
+    "abordagem": "Agente de IA",
+    "transcricao": [
+      {
+        "id": "E01",
+        "ator": "Responsável pelo processo",
+        "fala": "Recebemos 80 consultas por semana. A equipe gasta 15 minutos por consulta alternando entre o catálogo de peças e os manuais."
+      },
+      {
+        "id": "E02",
+        "ator": "Responsável pelo processo",
+        "fala": "Conforme o que encontra, o atendente escolhe outra fonte ou pede o modelo da peça. Só pode consultar. Sem uma referência válida, encaminha ao especialista."
+      }
+    ],
+    "justificativa": "A busca exige escolher entre fontes e fazer perguntas a partir dos resultados anteriores. O piloto tem escopo consultivo.",
+    "evidencia": "E02",
+    "regra": "Citar a referência aplicável ou encaminhar a dúvida a um especialista.",
+    "requisito": "Permitir busca no catálogo e nos manuais, pergunta de esclarecimento e escalonamento.",
+    "aceite": "Dada uma consulta ambígua, quando a fonte depender do modelo, então pedir o modelo. Se nenhuma fonte sustentar a resposta, encaminhar ao especialista.",
+    "proxima_decisao": "Avaliar respostas citadas e custo de revisão em uma amostra antes de ampliar o uso."
+  },
+  {
+    "titulo": "Triagem de pedidos de troca",
+    "estado": "Pronto para recomendar",
+    "abordagem": "Solução híbrida",
+    "transcricao": [
+      {
+        "id": "E01",
+        "ator": "Responsável pelo processo",
+        "fala": "Entram 60 e-mails por dia. Um analista leva quatro minutos para identificar o pedido no texto e copiar o código para o sistema."
+      },
+      {
+        "id": "E02",
+        "ator": "Responsável pelo processo",
+        "fala": "Uma pessoa confirma o código extraído. Se confirmado e o pedido existir, o sistema abre um protocolo. Código inválido ou duplicado volta para revisão."
+      }
+    ],
+    "justificativa": "A IA pode extrair o código em fluxo fixo. A confirmação pertence ao analista e a abertura obedece a validações determinísticas.",
+    "evidencia": "E02",
+    "regra": "Abrir protocolo somente com confirmação e pedido válido, sem duplicidade.",
+    "requisito": "Exibir trecho de origem e código para revisão. Após aprovação, validar o pedido e criar o protocolo uma única vez.",
+    "aceite": "Dado um código aprovado e já protocolado, quando houver reprocessamento, então apresentar o protocolo anterior para revisão sem criar outro.",
+    "proxima_decisao": "Confirmar o meio de integração e testar códigos ambíguos com os analistas."
+  },
+  {
+    "titulo": "Revisão anual de catálogo",
+    "estado": "Pronto para recomendar",
+    "abordagem": "Manter manual",
+    "transcricao": [
+      {
+        "id": "E01",
+        "ator": "Responsável pelo processo",
+        "fala": "Revisamos seis descrições por ano. Cada revisão dura dez minutos. A editora escolhe os termos em reunião e já registra a decisão em ata."
+      },
+      {
+        "id": "E02",
+        "ator": "Responsável pelo processo",
+        "fala": "A estimativa mínima de manutenção é de duas horas por ano. Não há fila, retrabalho observado ou outro ganho esperado."
+      }
+    ],
+    "justificativa": "A operação consome uma hora anual. Apenas a manutenção estimada já supera todo o esforço bruto.",
+    "evidencia": "E02",
+    "regra": "A editora decide a redação e registra a decisão.",
+    "requisito": "Preservar a revisão anual e medir de novo se o número de descrições aumentar.",
+    "aceite": "Dadas as seis descrições revisadas, quando o ciclo anual fechar, então a ata deve identificar a decisão da editora para cada descrição.",
+    "proxima_decisao": "Reavaliar o volume e o tempo observado no próximo ciclo editorial."
+  }
+]
